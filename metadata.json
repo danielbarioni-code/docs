@@ -1,0 +1,6 @@
+{
+  "name": "Correção Escolar e Gestão de Notas",
+  "description": "Cadastro de gabaritos, correção automática de provas por fotos e gestão de notas sincronizada com o Google Sheets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

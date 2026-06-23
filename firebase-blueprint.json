@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "Matrix": {
+      "title": "Matrix",
+      "description": "Gabarito de uma atividade escolar com suas questões",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "turmas": { "type": "array" },
+        "totalPoints": { "type": "number" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" }
+      },
+      "required": ["id", "name", "turmas", "totalPoints", "questions", "createdAt", "userId"]
+    },
+    "Correction": {
+      "title": "Correction",
+      "description": "Resultado detalhado da correção da prova de um aluno",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "matrixId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "turma": { "type": "string" },
+        "date": { "type": "string" },
+        "finalScore": { "type": "number" },
+        "totalWeight": { "type": "number" },
+        "questions": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "userId": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "sheetStatus": { "type": "string" },
+        "sheetError": { "type": "string" }
+      },
+      "required": ["id", "matrixId", "studentName", "turma", "date", "finalScore", "totalWeight", "questions", "createdAt", "userId"]
+    }
+  },
+  "firestore": {
+    "/matrices/{matrixId}": {
+      "schema": "Matrix",
+      "description": "Lista de matrizes de gabaritos salvas pelos professores"
+    },
+    "/corrections/{correctionId}": {
+      "schema": "Correction",
+      "description": "Lista de correções individuais de alunos efetuadas"
+    }
+  }
+}
